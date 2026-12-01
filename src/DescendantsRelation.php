@@ -4,11 +4,12 @@ namespace Kalnoy\Nestedset;
 
 use Illuminate\Database\Eloquent\Model;
 use Kalnoy\Nestedset\Contracts\Node;
+use Kalnoy\Nestedset\Contracts\NodeQueryBuilder;
 
 /**
  * @template Tmodel of Model
  *
- * @phpstan-type NodeModel \Kalnoy\Nestedset\Contracts\Node<Tmodel>
+ * @phpstan-type NodeModel \Kalnoy\Nestedset\Contracts\Node<Tmodel>&Tmodel
  *
  * @disregard P1037
  *
@@ -32,8 +33,8 @@ final class DescendantsRelation extends BaseRelation
 	}
 
 	/**
-	 * @param QueryBuilder<Tmodel> $query
-	 * @param NodeModel            $model
+	 * @param NodeQueryBuilder<Tmodel> $query
+	 * @param NodeModel                $model
 	 */
 	protected function addEagerConstraint($query, $model)
 	{

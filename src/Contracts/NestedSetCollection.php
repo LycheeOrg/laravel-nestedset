@@ -69,7 +69,7 @@ interface NestedSetCollection
 	 *
 	 * @template TMapValue
 	 *
-	 * @param callable(NodeModel, int): TMapValue $callback
+	 * @param callable(Node<covariant Tmodel>&Tmodel, int): TMapValue $callback
 	 *
 	 * @return \Illuminate\Support\Collection<int, TMapValue>
 	 */

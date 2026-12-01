@@ -25,16 +25,16 @@ use Illuminate\Database\Query\Builder as BaseQueryBuilder;
  *
  * @require-extends \Illuminate\Database\Eloquent\Model
  *
- * @method mixed        getKey()
- * @method mixed        getKeyName()
- * @method Node<Tmodel> setRelation($relation, $value)
- * @method mixed        save()
- * @method string       getTable()
- * @method mixed        getAttribute($key)
- * @method string       getDeletedAtColumn()
- * @method Node<Tmodel> getRelationValue($key)
- * @method bool         usesSoftDelete()
- * @method void         forceDelete()
+ * @method        int|string|null getKey()
+ * @method        string          getKeyName()
+ * @method        $this           setRelation(string $relation, mixed $value)
+ * @method        bool            save(array<string,mixed> $options = [])
+ * @method        string          getTable()
+ * @method        mixed           getAttribute(string $key)
+ * @method        string          getDeletedAtColumn()
+ * @method        mixed           getRelationValue(string $key)
+ * @method static bool            usesSoftDelete()
+ * @method        bool|null       forceDelete()
  */
 interface Node
 {
@@ -60,7 +60,7 @@ interface Node
 	/**
 	 * Get query for descendants of the node.
 	 *
-	 * @return Relation<NodeModel,NodeModel,NestedSetCollection<Tmodel>>
+	 * @return Relation<covariant NodeModel,covariant NodeModel,covariant NestedSetCollection<Tmodel>>
 	 */
 	public function descendants(): Relation;
 
@@ -118,7 +118,7 @@ interface Node
 	/**
 	 * Get query ancestors of the node.
 	 *
-	 * @return Relation<NodeModel,NodeModel,NestedSetCollection<Tmodel>>
+	 * @return Relation<covariant NodeModel,covariant NodeModel,covariant NestedSetCollection<Tmodel>>
 	 */
 	public function ancestors(): Relation;
 

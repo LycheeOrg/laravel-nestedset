@@ -8,7 +8,7 @@ use Illuminate\Database\Query\Builder as BaseQueryBuilder;
 /**
  * @template Tmodel of \Illuminate\Database\Eloquent\Model
  *
- * @phpstan-type NodeModel Node<Tmodel>
+ * @phpstan-type NodeModel Node<Tmodel>&Tmodel
  *
  * @require-extends Illuminate\Database\Eloquent\Builder<NodeModel>
  *
@@ -40,7 +40,7 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
+	 * @param array-key $id
 	 * @param bool      $required
 	 *
 	 * @return array<int,int>
@@ -52,7 +52,7 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
+	 * @param array-key $id
 	 * @param bool      $required
 	 *
 	 * @return array<int,int>
@@ -71,24 +71,24 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param bool      $andSelf
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param bool                $andSelf
+	 * @param string              $boolean
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function whereAncestorOf(mixed $id, bool $andSelf = false, string $boolean = 'and'): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
-	 * @param bool      $andSelf
+	 * @param NodeModel|array-key $id
+	 * @param bool                $andSelf
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function orWhereAncestorOf(mixed $id, $andSelf = false): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -99,16 +99,16 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
 	public function ancestorsOf(mixed $id, array $columns = ['*']): NestedSetCollection;
 
 	/**
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -143,40 +143,40 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param ?NodeModel $id
-	 * @param string     $boolean
-	 * @param bool       $not
-	 * @param bool       $andSelf
+	 * @param NodeModel|array-key|null $id
+	 * @param string                   $boolean
+	 * @param bool                     $not
+	 * @param bool                     $andSelf
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function whereDescendantOf(mixed $id, $boolean = 'and', $not = false, $andSelf = false): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function whereNotDescendantOf(mixed $id): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function orWhereDescendantOf(mixed $id): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function orWhereNotDescendantOf(mixed $id): NodeQueryBuilder;
 
 	/**
-	 * @param NodeModel $id
-	 * @param string    $boolean
-	 * @param bool      $not
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
+	 * @param bool                $not
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -187,17 +187,17 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string[]  $columns
-	 * @param bool      $andSelf
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
+	 * @param bool                $andSelf
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
 	public function descendantsOf(mixed $id, array $columns = ['*'], bool $andSelf = false): NestedSetCollection;
 
 	/**
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -208,8 +208,8 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -220,8 +220,8 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */

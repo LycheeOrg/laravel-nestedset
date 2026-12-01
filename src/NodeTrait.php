@@ -78,7 +78,7 @@ trait NodeTrait
 	 *
 	 * @param string $action
 	 *
-	 * @return self
+	 * @return $this
 	 */
 	protected function setNodeAction($action): self
 	{
@@ -253,7 +253,7 @@ trait NodeTrait
 	/**
 	 * Get query for descendants of the node.
 	 *
-	 * @return Relation<covariant Tmodel,covariant Tmodel,NestedSetCollection<Tmodel>>
+	 * @return Relation<covariant Node<Tmodel>&Tmodel,covariant Node<Tmodel>&Tmodel,covariant NestedSetCollection<Tmodel>>
 	 */
 	public function descendants(): Relation
 	{
@@ -342,7 +342,7 @@ trait NodeTrait
 	/**
 	 * Get query ancestors of the node.
 	 *
-	 * @return Relation<covariant Tmodel,covariant Tmodel,NestedSetCollection<Tmodel>>
+	 * @return Relation<covariant Node<Tmodel>&Tmodel,covariant Node<Tmodel>&Tmodel,covariant NestedSetCollection<Tmodel>>
 	 */
 	public function ancestors(): Relation
 	{
@@ -352,7 +352,7 @@ trait NodeTrait
 	/**
 	 * Make this node a root node.
 	 *
-	 * @return Node<Tmodel>
+	 * @return $this
 	 */
 	public function makeRoot(): Node
 	{
@@ -520,9 +520,9 @@ trait NodeTrait
 	/**
 	 * @param int            $lft
 	 * @param int            $rgt
-	 * @param Tmodelkey|null $parentId
+	 * @param array-key|null $parentId
 	 *
-	 * @return Node<Tmodel>
+	 * @return $this
 	 */
 	public function rawNode(int $lft, int $rgt, mixed $parentId): Node
 	{
@@ -698,7 +698,7 @@ trait NodeTrait
 	/**
 	 * @param BaseQueryBuilder $query
 	 *
-	 * @return NodeQueryBuilder<Tmodel>
+	 * @return QueryBuilder<Tmodel>
 	 */
 	public function newEloquentBuilder($query): NodeQueryBuilder
 	{
@@ -725,7 +725,7 @@ trait NodeTrait
 	}
 
 	/**
-	 * @param string $table
+	 * @param string|null $table
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -735,8 +735,8 @@ trait NodeTrait
 	}
 
 	/**
-	 * @param mixed  $query
-	 * @param string $table
+	 * @param mixed       $query
+	 * @param string|null $table
 	 *
 	 * @return mixed
 	 */
@@ -782,11 +782,16 @@ trait NodeTrait
 	}
 
 	/**
-	 * @return NestedSetCollection<Tmodel>
+	 * Laravel types this as Collection<array-key, static&self>, which our
+	 * Collection<Tmodel> cannot match without retyping Collection against static.
+	 *
+	 * @return Collection<Tmodel>
+	 *
+	 * @phpstan-ignore method.childReturnType
 	 */
 	public function newCollection(array $models = []): NestedSetCollection
 	{
-		return new Collection($models);
+		return new Collection($models); /** @phpstan-ignore return.type */
 	}
 
 	/**
@@ -851,7 +856,7 @@ trait NodeTrait
 	 *
 	 * Behind the scenes node is appended to found parent node.
 	 *
-	 * @param Tmodelkey|null $value
+	 * @param array-key|null $value
 	 *
 	 * @throws \Exception If parent node doesn't exists
 	 */
@@ -939,7 +944,7 @@ trait NodeTrait
 	 *
 	 * @param string[] $columns
 	 *
-	 * @return Node<Tmodel>
+	 * @return Node<Tmodel>&Tmodel
 	 */
 	public function getNextNode(array $columns = ['*']): Node
 	{
@@ -953,7 +958,7 @@ trait NodeTrait
 	 *
 	 * @param string[] $columns
 	 *
-	 * @return Node<Tmodel>
+	 * @return Node<Tmodel>&Tmodel
 	 */
 	public function getPrevNode(array $columns = ['*']): Node
 	{
@@ -1013,7 +1018,7 @@ trait NodeTrait
 	/**
 	 * @param string[] $columns
 	 *
-	 * @return Node<Tmodel>
+	 * @return Node<Tmodel>&Tmodel
 	 */
 	public function getNextSibling(array $columns = ['*']): Node
 	{
@@ -1023,7 +1028,7 @@ trait NodeTrait
 	/**
 	 * @param string[] $columns
 	 *
-	 * @return Node<Tmodel>
+	 * @return Node<Tmodel>&Tmodel
 	 */
 	public function getPrevSibling(array $columns = ['*']): Node
 	{
@@ -1148,7 +1153,7 @@ trait NodeTrait
 	/**
 	 * @param $value
 	 *
-	 * @return Node<Tmodel> $this
+	 * @return $this
 	 */
 	public function setLft(int $value): Node
 	{
@@ -1160,7 +1165,7 @@ trait NodeTrait
 	/**
 	 * @param $value
 	 *
-	 * @return Node<Tmodel> $this
+	 * @return $this
 	 */
 	public function setRgt(int $value): Node
 	{
@@ -1170,9 +1175,9 @@ trait NodeTrait
 	}
 
 	/**
-	 * @param Tmodelkey|null $value
+	 * @param array-key|null $value
 	 *
-	 * @return Node<Tmodel>&Tmodel
+	 * @return $this
 	 */
 	public function setParentId(mixed $value): Node
 	{
@@ -1182,7 +1187,7 @@ trait NodeTrait
 	}
 
 	/**
-	 * @return Node<Tmodel>
+	 * @return $this
 	 */
 	protected function dirtyBounds()
 	{
@@ -1195,7 +1200,7 @@ trait NodeTrait
 	/**
 	 * @param Node<Tmodel> $node
 	 *
-	 * @return Node<Tmodel>
+	 * @return $this
 	 */
 	protected function assertNotDescendant(Node $node)
 	{
@@ -1209,7 +1214,7 @@ trait NodeTrait
 	/**
 	 * @param Node<Tmodel> $node
 	 *
-	 * @return Node<Tmodel>&Tmodel
+	 * @return $this
 	 */
 	protected function assertNodeExists(Node $node)
 	{
@@ -1221,9 +1226,7 @@ trait NodeTrait
 	}
 
 	/**
-	 * @param Node<Tmodel>&Tmodel $node
-	 *
-	 * @phpstan-ignore generics.notSubtype
+	 * @param Node<Tmodel> $node
 	 */
 	protected function assertSameScope(Node $node): void
 	{
@@ -1240,11 +1243,9 @@ trait NodeTrait
 	}
 
 	/**
-	 * @param string[]|null $except
+	 * @param array<mixed>|null $except
 	 *
-	 * @return Node<Tmodel>&Tmodel
-	 *
-	 * @phpstan-ignore generics.notSubtype
+	 * @return static
 	 */
 	public function replicate(?array $except = null): Node
 	{

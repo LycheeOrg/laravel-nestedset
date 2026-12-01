@@ -35,7 +35,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
+	 * @param array-key $id
 	 * @param bool      $required
 	 *
 	 * @return array<int,int>
@@ -61,7 +61,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
+	 * @param array-key $id
 	 * @param bool      $required
 	 *
 	 * @return array<int,int>
@@ -88,9 +88,9 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param bool      $andSelf
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param bool                $andSelf
+	 * @param string              $boolean
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -133,8 +133,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
-	 * @param bool      $andSelf
+	 * @param NodeModel|array-key $id
+	 * @param bool                $andSelf
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -144,7 +144,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -158,8 +158,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -169,8 +169,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -216,10 +216,10 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param ?Node<Tmodel> $id
-	 * @param string        $boolean
-	 * @param bool          $not
-	 * @param bool          $andSelf
+	 * @param NodeModel|array-key|null $id
+	 * @param string                   $boolean
+	 * @param bool                     $not
+	 * @param bool                     $andSelf
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -242,7 +242,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -252,7 +252,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param Node<Tmodel> $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -262,7 +262,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param Node<Tmodel> $id
+	 * @param NodeModel|array-key $id
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -272,9 +272,9 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param Node<Tmodel> $id
-	 * @param string       $boolean
-	 * @param bool         $not
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
+	 * @param bool                $not
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -288,9 +288,9 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string[]  $columns
-	 * @param bool      $andSelf
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
+	 * @param bool                $andSelf
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -304,8 +304,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
-	 * @param string[]  $columns
+	 * @param NodeModel|array-key $id
+	 * @param string[]            $columns
 	 *
 	 * @return NestedSetCollection<Tmodel>
 	 */
@@ -315,9 +315,9 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param NodeModel $id
-	 * @param string    $operator
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param string              $operator
+	 * @param string              $boolean
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -352,8 +352,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -367,8 +367,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @since 2.0
 	 *
-	 * @param NodeModel $id
-	 * @param string    $boolean
+	 * @param NodeModel|array-key $id
+	 * @param string              $boolean
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -984,7 +984,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 */
 	public function rebuildTree(array $data, $delete = false, $root = null): int
 	{
-		if ($this->model->usesSoftDelete()) {
+		if ($this->model::usesSoftDelete()) {
 			$this->withTrashed(); /** @phpstan-ignore method.notFound (it does exists!) */
 		}
 
@@ -1001,7 +1001,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 		$this->buildRebuildDictionary($dictionary, $data, $existing, $parentId);
 
 		if ($existing !== []) {
-			if ($delete && !$this->model->usesSoftDelete()) {
+			if ($delete && !$this->model::usesSoftDelete()) {
 				$this->model
 					->newScopedQuery()
 					->whereIn($this->model->getKeyName(), array_keys($existing))
@@ -1010,7 +1010,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 				foreach ($existing as $model) {
 					$dictionary[$model->getParentId()][] = $model;
 
-					if ($delete && $this->model->usesSoftDelete() &&
+					if ($delete && $this->model::usesSoftDelete() &&
 						!$model->{$model->getDeletedAtColumn()} /** @phpstan-ignore property.dynamicName */
 					) {
 						$time = $this->model->fromDateTime($this->model->freshTimestamp());
