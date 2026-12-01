@@ -9,9 +9,10 @@ namespace Kalnoy\Nestedset\Contracts;
  *
  * @require-extends \Illuminate\Database\Eloquent\Collection
  *
- * @method NestedSetCollection<NodeModel>                      groupBy(string $column)
- * @method array<int,NodeModel>                                all()
- * @method \Illuminate\Support\Collection<array-key,NodeModel> toBase()
+ * @method \Illuminate\Support\Collection<array-key,\Illuminate\Support\Collection<int,NodeModel>> groupBy(string $column)
+ * @method array<int,NodeModel>                                                                    all()
+ * @method array<array-key,NodeModel>                                                              getDictionary(?iterable<NodeModel> $items = null)
+ * @method \Illuminate\Support\Collection<array-key,NodeModel>                                     toBase()
  */
 interface NestedSetCollection
 {

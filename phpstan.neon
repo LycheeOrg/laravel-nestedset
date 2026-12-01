@@ -4,10 +4,19 @@ includes:
 	- phpstan-baseline.neon
 
 parameters:
-	level: 6
+	level: 7
 	paths:
 		- src
 		- tests/models/
 	excludePaths:
 	stubFiles:
 	ignoreErrors:
+		# Raw SQL in the nested set queries is built only from grammar-wrapped
+		# identifiers, bound placeholders, merged subqueries and ints, never from
+		# caller-supplied strings, so it cannot be a literal-string.
+		-
+			message: '#expects .*literal-string, (non-falsy-)?string given\.$#'
+			identifier: argument.type
+			paths:
+				- src/QueryBuilder.php
+				- src/BaseRelation.php

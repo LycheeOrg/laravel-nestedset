@@ -178,16 +178,16 @@ interface Node
 	 *
 	 * @since 1.1
 	 *
-	 * @param NodeQueryBuilder<Tmodel>|string|null $table
+	 * @param string|null $table
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
-	public function newNestedSetQuery(NodeQueryBuilder|string|null $table = null): NodeQueryBuilder;
+	public function newNestedSetQuery(?string $table = null): NodeQueryBuilder;
 
 	/**
 	 * @param ?string $table
 	 *
-	 * @return NodeQueryBuilder<Tmodel>
+	 * @return \Kalnoy\Nestedset\QueryBuilder<Tmodel>
 	 */
 	public function newScopedQuery($table = null);
 

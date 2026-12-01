@@ -22,6 +22,8 @@ use Kalnoy\Nestedset\Exceptions\NestedSetException;
  * @extends Builder<NodeModel>
  *
  * @implements NodeQueryBuilder<Tmodel>
+ *
+ * @method NestedSetCollection<Tmodel> get(string[]|string $columns = ['*'])
  */
 class QueryBuilder extends Builder implements NodeQueryBuilder
 {
@@ -38,7 +40,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 * @param array-key $id
 	 * @param bool      $required
 	 *
-	 * @return array<int,int>
+	 * @return array<string,int>
 	 */
 	public function getNodeData(mixed $id, $required = false): array
 	{
@@ -92,7 +94,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 * @param bool                $andSelf
 	 * @param string              $boolean
 	 *
-	 * @return NodeQueryBuilder<Tmodel>
+	 * @return QueryBuilder<Tmodel>
 	 */
 	public function whereAncestorOf(mixed $id, bool $andSelf = false, string $boolean = 'and'): NodeQueryBuilder
 	{
@@ -517,7 +519,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	/**
 	 * Order by node position.
 	 *
-	 * @param string $dir
+	 * @param 'asc'|'desc' $dir
 	 *
 	 * @return QueryBuilder<Tmodel>
 	 */
@@ -548,7 +550,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @return int
 	 */
-	public function moveNode($key, $position): int
+	public function moveNode($key, int $position): int
 	{
 		list($lft, $rgt) = $this->model->newNestedSetQuery()
 									   ->getPlainNodeData($key, true);
@@ -600,7 +602,7 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	 *
 	 * @return int
 	 */
-	public function makeGap($cut, $height): int
+	public function makeGap(int $cut, int $height): int
 	{
 		$params = compact('cut', 'height');
 
@@ -894,8 +896,8 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param array<array-key,NodeModel[]> $dictionary
-	 * @param NodeModel|null               $parent
+	 * @param array<array-key,iterable<NodeModel>> $dictionary
+	 * @param NodeModel|null                       $parent
 	 *
 	 * @return int
 	 */
@@ -935,10 +937,10 @@ class QueryBuilder extends Builder implements NodeQueryBuilder
 	}
 
 	/**
-	 * @param array<array-key,NodeModel[]> $dictionary
-	 * @param NodeModel[]                  $updated
-	 * @param array-key|null               $parentId
-	 * @param int                          $cut
+	 * @param array<array-key,iterable<NodeModel>> $dictionary
+	 * @param NodeModel[]                          $updated
+	 * @param array-key|null                       $parentId
+	 * @param int                                  $cut
 	 *
 	 * @return int
 	 *

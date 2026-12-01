@@ -23,9 +23,9 @@ use Kalnoy\Nestedset\Exceptions\NestedSetException;
 trait NodeTrait
 {
 	/**
-	 * Pending operation.
+	 * Pending operation: the action name followed by its arguments.
 	 *
-	 * @var array<int,string>|null
+	 * @var list<mixed>|null
 	 */
 	protected array|null $pending = null;
 
@@ -103,12 +103,18 @@ trait NodeTrait
 			return;
 		}
 
-		$method = 'action' . ucfirst(array_shift($this->pending));
+		$action = array_shift($this->pending);
 		$parameters = $this->pending;
 
 		$this->pending = null;
 
-		$this->moved = call_user_func_array([$this, $method], $parameters);
+		$this->moved = match ($action) {
+			'root' => $this->actionRoot(),
+			'raw' => $this->actionRaw(),
+			'appendOrPrepend' => $this->actionAppendOrPrepend(...$parameters),
+			'beforeOrAfter' => $this->actionBeforeOrAfter(...$parameters),
+			default => throw new NestedSetException('Unknown pending node action.'),
+		};
 	}
 
 	/**
@@ -713,6 +719,8 @@ trait NodeTrait
 	 *
 	 * @since 1.1
 	 *
+	 * @param string|null $table
+	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
 	public function newNestedSetQuery($table = null): NodeQueryBuilder
@@ -728,7 +736,7 @@ trait NodeTrait
 	/**
 	 * @param string|null $table
 	 *
-	 * @return NodeQueryBuilder<Tmodel>
+	 * @return QueryBuilder<Tmodel>
 	 */
 	public function newScopedQuery($table = null): NodeQueryBuilder
 	{
@@ -792,7 +800,7 @@ trait NodeTrait
 	 */
 	public function newCollection(array $models = []): NestedSetCollection
 	{
-		return new Collection($models); /** @phpstan-ignore return.type */
+		return new Collection($models); /** @phpstan-ignore return.type, argument.type */
 	}
 
 	/**
