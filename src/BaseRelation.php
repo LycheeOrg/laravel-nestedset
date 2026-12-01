@@ -139,7 +139,7 @@ abstract class BaseRelation extends Relation
 	/**
 	 * Get the results of the relationship.
 	 *
-	 * @return NestedSetCollection<NodeModel>
+	 * @return NestedSetCollection<Tmodel>
 	 */
 	public function getResults()
 	{

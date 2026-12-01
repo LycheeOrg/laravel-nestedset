@@ -43,7 +43,7 @@ interface NodeQueryBuilder extends Builder
 	 * @param array-key $id
 	 * @param bool      $required
 	 *
-	 * @return array<int,int>
+	 * @return array<string,int>
 	 */
 	public function getNodeData(mixed $id, $required = false): array;
 
@@ -278,7 +278,7 @@ interface NodeQueryBuilder extends Builder
 	/**
 	 * Order by node position.
 	 *
-	 * @param string $dir
+	 * @param 'asc'|'desc' $dir
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
@@ -299,7 +299,7 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @return int
 	 */
-	public function moveNode($key, $position): int;
+	public function moveNode($key, int $position): int;
 
 	/**
 	 * Make or remove gap in the tree. Negative height will remove gap.
@@ -311,7 +311,7 @@ interface NodeQueryBuilder extends Builder
 	 *
 	 * @return int
 	 */
-	public function makeGap($cut, $height): int;
+	public function makeGap(int $cut, int $height): int;
 
 	/**
 	 * Get statistics of errors of the tree.

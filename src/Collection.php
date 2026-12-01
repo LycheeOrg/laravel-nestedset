@@ -4,6 +4,7 @@ namespace Kalnoy\Nestedset;
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection as BaseCollection;
 use Kalnoy\Nestedset\Contracts\NestedSetCollection;
 use Kalnoy\Nestedset\Exceptions\NestedSetException;
 
@@ -33,7 +34,7 @@ final class Collection extends EloquentCollection implements NestedSetCollection
 
 		/** @var NodeModel */
 		$first = $this->first();
-		$groupedNodes = $this->groupBy($first->getParentIdName());
+		$groupedNodes = $this->toBase()->groupBy($first->getParentIdName());
 
 		/** @var NodeModel $node */
 		foreach ($this->items as $node) {
@@ -135,40 +136,33 @@ final class Collection extends EloquentCollection implements NestedSetCollection
 	 */
 	public function toFlatTree($root = false): NestedSetCollection
 	{
-		/** @Var Collection<Tmodel> */
-		$result = new Collection();
-
 		if ($this->isEmpty()) {
-			return $result;
+			return new static();
 		}
 
 		/** @var NodeModel */
 		$first = $this->first();
-		$groupedNodes = $this->groupBy($first->getParentIdName());
+		$groupedNodes = $this->toBase()->groupBy($first->getParentIdName());
 
-		return $result->flattenTree($groupedNodes, $this->getRootNodeId($root));
+		$flat = [];
+		self::flattenTree($groupedNodes, $this->getRootNodeId($root), $flat);
+
+		return new static($flat);
 	}
 
 	/**
-	 * Flatten a tree into a non recursive array.
+	 * Flatten a tree into a non recursive list, depth first.
 	 *
-	 * @param Collection<Tmodel> $groupedNodes
-	 * @param array-key          $parentId
-	 *
-	 * @return NestedSetCollection<Tmodel>
+	 * @param BaseCollection<array-key,BaseCollection<int,NodeModel>> $groupedNodes
+	 * @param array-key                                               $parentId
+	 * @param list<NodeModel>                                         $flat
 	 */
-	protected function flattenTree(Collection $groupedNodes, $parentId): NestedSetCollection
+	private static function flattenTree(BaseCollection $groupedNodes, $parentId, array &$flat): void
 	{
-		$nodes = $groupedNodes->get($parentId, []);
+		foreach ($groupedNodes->get($parentId, []) as $node) {
+			$flat[] = $node;
 
-		if (count($nodes) > 0) {
-			foreach ($nodes as $node) {
-				$this->push($node);
-
-				$this->flattenTree($groupedNodes, $node->getKey());
-			}
+			self::flattenTree($groupedNodes, $node->getKey(), $flat);
 		}
-
-		return $this;
 	}
 }

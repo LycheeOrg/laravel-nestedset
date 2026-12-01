@@ -4,6 +4,7 @@ namespace tests;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Schema\Blueprint;
+use Kalnoy\Nestedset\Exceptions\NestedSetException;
 use Kalnoy\Nestedset\NestedSet;
 use PHPUnit\Framework\TestCase;
 use tests\models\Category;
@@ -522,6 +523,28 @@ class NodeTest extends TestCase
 		$next = $node->getPrevNode();
 
 		$this->assertEquals('notebooks', $next->name);
+	}
+
+	public function testNeighbourGettersThrowAtTreeEdges()
+	{
+		$nodes = Category::query()->defaultOrder()->get();
+		$roots = Category::query()->whereIsRoot()->defaultOrder()->get();
+
+		$calls = [
+			'getNextNode' => fn () => $nodes->last()->getNextNode(),
+			'getPrevNode' => fn () => $nodes->first()->getPrevNode(),
+			'getNextSibling' => fn () => $roots->last()->getNextSibling(),
+			'getPrevSibling' => fn () => $roots->first()->getPrevSibling(),
+		];
+
+		foreach ($calls as $method => $call) {
+			try {
+				$call();
+				$this->fail("$method() should throw when there is no such node.");
+			} catch (NestedSetException $e) {
+				$this->addToAssertionCount(1);
+			}
+		}
 	}
 
 	public function testMultipleAppendageWorks()
