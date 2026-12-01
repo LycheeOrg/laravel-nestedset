@@ -24,7 +24,7 @@ use Kalnoy\Nestedset\Contracts\NodeQueryBuilder;
 abstract class BaseRelation extends Relation
 {
 	/**
-	 * @var NodeQueryBuilder<Tmodel>
+	 * @var QueryBuilder<Tmodel>
 	 */
 	protected $query;
 
@@ -48,7 +48,7 @@ abstract class BaseRelation extends Relation
 	 */
 	public function __construct(QueryBuilder $builder, Model $model)
 	{
-		if (!NestedSet::isNode($model)) {
+		if (!NestedSet::isNode($model)) { /** @phpstan-ignore staticMethod.alreadyNarrowedType (runtime guard: native type is Model) */
 			throw new \InvalidArgumentException('Model must be node.');
 		}
 		/** @disregard P1006 */

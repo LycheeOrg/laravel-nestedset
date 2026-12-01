@@ -75,6 +75,8 @@ class NestedSet
 	 * @param mixed $node
 	 *
 	 * @return bool
+	 *
+	 * @phpstan-assert-if-true Node<*> $node
 	 */
 	public static function isNode(mixed $node): bool
 	{
