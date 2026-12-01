@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Query\Builder as BaseQueryBuilder;
+use Kalnoy\Nestedset\Exceptions\NestedSetException;
 
 /**
  * Accompanies {@link \Kalnoy\Nestedset\NodeTrait}.
@@ -283,6 +284,8 @@ interface Node
 	 * @param string[] $columns
 	 *
 	 * @return NodeModel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getNextNode(array $columns = ['*']): Node;
 
@@ -294,6 +297,8 @@ interface Node
 	 * @param string[] $columns
 	 *
 	 * @return NodeModel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getPrevNode(array $columns = ['*']): Node;
 
@@ -336,6 +341,8 @@ interface Node
 	 * @param string[] $columns
 	 *
 	 * @return NodeModel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getNextSibling(array $columns = ['*']): Node;
 
@@ -343,6 +350,8 @@ interface Node
 	 * @param string[] $columns
 	 *
 	 * @return NodeModel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getPrevSibling(array $columns = ['*']): Node;
 

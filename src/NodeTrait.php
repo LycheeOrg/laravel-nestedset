@@ -12,6 +12,7 @@ use Illuminate\Support\Arr;
 use Kalnoy\Nestedset\Contracts\NestedSetCollection;
 use Kalnoy\Nestedset\Contracts\Node;
 use Kalnoy\Nestedset\Contracts\NodeQueryBuilder;
+use Kalnoy\Nestedset\Exceptions\NestedSetException;
 
 /**
  * @template Tmodel extends \Illuminate\Database\Eloquent\Model
@@ -945,10 +946,13 @@ trait NodeTrait
 	 * @param string[] $columns
 	 *
 	 * @return Node<Tmodel>&Tmodel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getNextNode(array $columns = ['*']): Node
 	{
-		return $this->nextNodes()->defaultOrder()->first($columns);
+		return $this->nextNodes()->defaultOrder()->first($columns)
+			?? throw new NestedSetException('Node has no next node.');
 	}
 
 	/**
@@ -959,10 +963,13 @@ trait NodeTrait
 	 * @param string[] $columns
 	 *
 	 * @return Node<Tmodel>&Tmodel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getPrevNode(array $columns = ['*']): Node
 	{
-		return $this->prevNodes()->defaultOrder('desc')->first($columns);
+		return $this->prevNodes()->defaultOrder('desc')->first($columns)
+			?? throw new NestedSetException('Node has no previous node.');
 	}
 
 	/**
@@ -1019,20 +1026,26 @@ trait NodeTrait
 	 * @param string[] $columns
 	 *
 	 * @return Node<Tmodel>&Tmodel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getNextSibling(array $columns = ['*']): Node
 	{
-		return $this->nextSiblings()->defaultOrder()->first($columns);
+		return $this->nextSiblings()->defaultOrder()->first($columns)
+			?? throw new NestedSetException('Node has no next sibling.');
 	}
 
 	/**
 	 * @param string[] $columns
 	 *
 	 * @return Node<Tmodel>&Tmodel
+	 *
+	 * @throws NestedSetException when there is no such node
 	 */
 	public function getPrevSibling(array $columns = ['*']): Node
 	{
-		return $this->prevSiblings()->defaultOrder('desc')->first($columns);
+		return $this->prevSiblings()->defaultOrder('desc')->first($columns)
+			?? throw new NestedSetException('Node has no previous sibling.');
 	}
 
 	/**
