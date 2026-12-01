@@ -9,13 +9,13 @@ use Kalnoy\Nestedset\Contracts\NestedSetCollection;
 use Kalnoy\Nestedset\Exceptions\NestedSetException;
 
 /**
- * @template Tmodel of Model
+ * @template TModel of Model
  *
- * @phpstan-type NodeModel \Kalnoy\Nestedset\Contracts\Node<Tmodel>&Model
+ * @phpstan-type NodeModel \Kalnoy\Nestedset\Contracts\Node<TModel>&TModel
  *
- * @extends EloquentCollection<array-key,NodeModel>
+ * @extends EloquentCollection<int,TModel>
  *
- * @implements NestedSetCollection<Tmodel>
+ * @implements NestedSetCollection<TModel>
  */
 final class Collection extends EloquentCollection implements NestedSetCollection
 {
@@ -68,7 +68,7 @@ final class Collection extends EloquentCollection implements NestedSetCollection
 	 *
 	 * @param mixed $root
 	 *
-	 * @return NestedSetCollection<Tmodel>
+	 * @return NestedSetCollection<TModel>
 	 */
 	public function toTree($root = false): NestedSetCollection
 	{
@@ -132,7 +132,7 @@ final class Collection extends EloquentCollection implements NestedSetCollection
 	 *
 	 * @param bool $root
 	 *
-	 * @return NestedSetCollection<Tmodel>
+	 * @return NestedSetCollection<TModel>
 	 */
 	public function toFlatTree($root = false): NestedSetCollection
 	{
@@ -153,9 +153,9 @@ final class Collection extends EloquentCollection implements NestedSetCollection
 	/**
 	 * Flatten a tree into a non recursive list, depth first.
 	 *
-	 * @param BaseCollection<array-key,BaseCollection<int,NodeModel>> $groupedNodes
-	 * @param array-key                                               $parentId
-	 * @param list<NodeModel>                                         $flat
+	 * @param BaseCollection<array-key,BaseCollection<int,TModel>> $groupedNodes
+	 * @param array-key                                            $parentId
+	 * @param list<TModel>                                         $flat
 	 */
 	private static function flattenTree(BaseCollection $groupedNodes, $parentId, array &$flat): void
 	{
