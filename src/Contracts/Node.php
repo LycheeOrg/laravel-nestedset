@@ -2,7 +2,6 @@
 
 namespace Kalnoy\Nestedset\Contracts;
 
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -167,11 +166,11 @@ interface Node
 	/**
 	 * @since 2.0
 	 *
-	 * @param BaseQueryBuilder|EloquentBuilder<Tmodel>|NodeQueryBuilder<Tmodel> $query
+	 * @param BaseQueryBuilder $query
 	 *
 	 * @return NodeQueryBuilder<Tmodel>
 	 */
-	public function newEloquentBuilder(BaseQueryBuilder|EloquentBuilder|NodeQueryBuilder $query): NodeQueryBuilder;
+	public function newEloquentBuilder(BaseQueryBuilder $query): NodeQueryBuilder;
 
 	/**
 	 * Get a new base query that includes deleted nodes.
